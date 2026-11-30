@@ -8,11 +8,41 @@ const API_KEY = import.meta.env.VITE_TMDB_CONNECTION;
 const BASE_URL = "https://api.themoviedb.org/3";
 const IMG_URL = "https://image.tmdb.org/t/p/w300";
 
-// Today's puzzle — same pair for every player, changes at midnight UTC
+// Today's puzzle — same pair for every player, changes at midnight CST
 const DAILY_PUZZLE = getDailyPuzzle();
 
 const MAX_HOPS = 10;
 const PREVIEW_COUNT = 20; // how many to show before the player searches
+
+// ─── Streaks: stored in the player's browser, no accounts ──────────
+// localStorage keeps stats on this device only. Clearing browser data
+// resets them. That's the deal: zero sign-up, zero server.
+const STREAK_KEY = "five-degrees:stats-v1";
+
+function loadStats() {
+  try {
+    const raw = localStorage.getItem(STREAK_KEY);
+    if (!raw) return { currentStreak: 0, bestStreak: 0, lastWonDay: 0, played: 0, wins: 0 };
+    return { ...{ currentStreak: 0, bestStreak: 0, lastWonDay: 0, played: 0, wins: 0 }, ...JSON.parse(raw) };
+  } catch {
+    return { currentStreak: 0, bestStreak: 0, lastWonDay: 0, played: 0, wins: 0 };
+  }
+}
+
+function recordResult(didWin, day, stats) {
+  const next = { ...stats, played: stats.played + 1 };
+  if (didWin) {
+    next.wins = stats.wins + 1;
+    // streak continues only if yesterday's puzzle was also won
+    next.currentStreak = stats.lastWonDay === day - 1 ? stats.currentStreak + 1 : 1;
+    next.bestStreak = Math.max(stats.bestStreak, next.currentStreak);
+    next.lastWonDay = day;
+  } else {
+    next.currentStreak = 0; // losing today breaks the streak
+  }
+  try { localStorage.setItem(STREAK_KEY, JSON.stringify(next)); } catch { /* storage full/blocked: game goes on */ }
+  return next;
+}
 
 async function fetchMovieCredits(movieId) {
   const res = await fetch(
@@ -42,16 +72,18 @@ async function fetchMoviePoster(movieId) {
 }
 
 // ─── Share result (Wordle-style) ─────────────────────────────────────
-function buildShareText(chain, hops, didWin) {
+function buildShareText(chain, hops, didWin, streak) {
   const steps = chain
     .map((step) => (step.type === "movie" ? "🎬" : "👤"))
     .join("");
   const result = didWin ? `${hops}/${MAX_HOPS} hops` : `X/${MAX_HOPS} hops`;
-  return [
+  const lines = [
     `Five Degrees #${DAILY_PUZZLE.number} — ${result}`,
     steps,
-    `Can you connect them? ${DAILY_PUZZLE.siteUrl}`,
-  ].join("\n");
+  ];
+  if (didWin && streak >= 2) lines.push(`🔥 ${streak}-day streak`);
+  lines.push(`Can you connect them? ${DAILY_PUZZLE.siteUrl}`);
+  return lines.join("\n");
 }
 
 function ShareButtons({ text }) {
@@ -110,6 +142,7 @@ export default function Game() {
   const [loading, setLoading] = useState(false);
   const [view, setView] = useState("cast"); // cast | movies
   const [query, setQuery] = useState(""); // search box
+  const [stats, setStats] = useState(loadStats);
 
   useEffect(() => {
     // Preload posters for title screen and the bridge
@@ -160,12 +193,14 @@ export default function Game() {
 
     // Win condition
     if (movie.id === DAILY_PUZZLE.movieB.id) {
+      setStats(recordResult(true, DAILY_PUZZLE.number, stats));
       setScreen("win");
       return;
     }
 
     // Lose condition
     if (newHops >= MAX_HOPS) {
+      setStats(recordResult(false, DAILY_PUZZLE.number, stats));
       setScreen("lose");
       return;
     }
@@ -218,6 +253,12 @@ export default function Game() {
         <Link className="back-link" to="/">← Daymode Games</Link>
         <h1 className="game-title">Five Degrees</h1>
         <p className="subtitle">Daily Puzzle #{DAILY_PUZZLE.number}</p>
+
+        {stats.played > 0 && (
+          <p className="streak-line">
+            {stats.currentStreak > 0 ? `🔥 ${stats.currentStreak}-day streak` : "No active streak"} · Best: ${stats.bestStreak} · ${stats.wins}/${stats.played} won
+          </p>
+        )}
 
         <div className="movie-pair">
           <div className="movie-card">
@@ -282,8 +323,13 @@ export default function Game() {
         <p className="result-hops fade-in" style={{ animationDelay: revealDone + 0.2 + "s" }}>
           Connected in <strong>{hops}</strong> hop{hops !== 1 ? "s" : ""}.
         </p>
+        {stats.currentStreak >= 2 && (
+          <p className="streak-pop fade-in" style={{ animationDelay: revealDone + 0.3 + "s" }}>
+            🔥 <strong>{stats.currentStreak}-day streak</strong>
+          </p>
+        )}
         <div className="fade-in" style={{ animationDelay: revealDone + 0.4 + "s" }}>
-          <ShareButtons text={buildShareText(chain, hops, true)} />
+          <ShareButtons text={buildShareText(chain, hops, true, stats.currentStreak)} />
         </div>
 
         <div className="chain-log fade-in" style={{ animationDelay: revealDone + 0.6 + "s" }}>
@@ -306,7 +352,7 @@ export default function Game() {
       <div className="app result-screen lose">
         <h1>So close...</h1>
         <p className="result-hops">You used all {MAX_HOPS} hops.</p>
-        <ShareButtons text={buildShareText(chain, hops, false)} />
+        <ShareButtons text={buildShareText(chain, hops, false, 0)} />
         <div className="chain-log">
           {chain.map((step, i) => (
             <div key={i} className={`chain-step ${step.type}`}>

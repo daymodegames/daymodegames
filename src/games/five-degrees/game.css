@@ -367,6 +367,7 @@
   color: var(--accent);
 }
 
+/* ── SEARCH BOX ── */
 .search-box {
   width: 100%;
   padding: 0.6rem 0.9rem;
@@ -447,6 +448,7 @@
 .bridge-count strong {
   color: var(--accent);
 }
+
 /* ── WIN REVEAL: the bridge lights up ── */
 .reveal-bridge {
   display: flex;
@@ -507,4 +509,22 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ── STREAKS ── */
+.streak-line {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: -1rem;
+  letter-spacing: 0.02em;
+}
+
+.streak-pop {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin: -0.5rem 0;
+}
+
+.streak-pop strong {
+  color: var(--accent);
 }
