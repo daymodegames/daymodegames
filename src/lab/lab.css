@@ -69,7 +69,9 @@
   color: var(--coral);
 }
 
-.back-link {
+/* Scoped to .lab so this rule can NEVER leak onto other pages.
+   (Unscoped, its margin-top:auto hijacked the Five Degrees back-link.) */
+.lab .back-link {
   font-size: 0.85rem;
   color: var(--text-muted);
   text-decoration: none;
