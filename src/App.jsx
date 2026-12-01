@@ -6,8 +6,7 @@ import FiveDegrees from "./games/five-degrees/Game.jsx";
 import MiniMurder from "./pages/MiniMurder.jsx";
 import Rpg from "./pages/Rpg.jsx";
 import Support from "./pages/Support.jsx";
-import Lab from "./lab/Lab.jsx";
-import { analytics } from "@vercel/analytics/next"
+import Lab from "./lab/Lab.jsx"
 
 // One experiment = one folder inside src/lab/experiments/ with an Experiment.jsx
 const experimentModules = import.meta.glob("./lab/experiments/*/Experiment.jsx");
