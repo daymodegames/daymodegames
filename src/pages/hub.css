@@ -449,3 +449,12 @@
   border-radius: 12px;
   border: 2px solid var(--sun);
 }
+
+/* Five Degrees logo (replaces the text title on the lineup card) */
+.fd-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+}

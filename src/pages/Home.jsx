@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./hub.css";
 import { getDailyPuzzle } from "../games/five-degrees/puzzles";
+import { FD_LOGO } from "../games/five-degrees/logo";
 
 const API_KEY = import.meta.env.VITE_TMDB_CONNECTION;
 const API_URL = "https://api.themoviedb.org/3/movie/";
@@ -59,7 +60,7 @@ export default function Home() {
             )}
           </div>
           <div className="fd-copy">
-            <h3>Five Degrees</h3>
+            <img className="fd-logo" src={FD_LOGO} alt="Five Degrees — connect the films" />
             <div className="pair">TODAY: {DAILY.movieA.title} → {DAILY.movieB.title}</div>
             <p>Connect the two movies through the actors they share. Fresh pair every day.</p>
             <span className="play">▶ Play today's puzzle</span>
