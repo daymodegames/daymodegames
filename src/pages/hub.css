@@ -97,18 +97,18 @@
   margin-bottom: 1.25rem;
 }
 
-/* Five Degrees: today's actual poster pair */
+/* Five Degrees: cover art front and center */
 .fd-card {
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 18px;
-  padding: 1.4rem;
+  padding: 1.75rem 1.4rem;
   display: flex;
-  gap: 1.4rem;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
   box-shadow: 0 6px 0 var(--shadow);
   text-decoration: none;
-  flex-wrap: wrap;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
@@ -117,42 +117,13 @@
   border-color: var(--sun);
 }
 
-.posters {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-shrink: 0;
-}
-
-.poster {
-  width: 88px;
-  height: 128px;
-  border-radius: 8px;
-  object-fit: cover;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-  background: var(--border);
-}
-
-.poster.ph {
-  display: grid;
-  place-items: center;
-}
-
-.hopdots {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.hopdots i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ddd;
-}
-
-.hopdots i.on {
-  background: var(--coral);
+.fd-logo {
+  display: block;
+  width: min(400px, 100%);
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
 }
 
 .fd-copy h3 {
@@ -448,13 +419,4 @@
   padding: 1rem 1.5rem;
   border-radius: 12px;
   border: 2px solid var(--sun);
-}
-
-/* Five Degrees logo (replaces the text title on the lineup card) */
-.fd-logo {
-  display: block;
-  height: 48px;
-  width: auto;
-  border-radius: 6px;
-  margin-bottom: 0.4rem;
 }
