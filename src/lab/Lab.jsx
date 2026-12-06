@@ -7,6 +7,8 @@ const TITLES = {
   // folder name (as written in the filesystem) -> friendly name
   "01-coin-streak": "Coin Streak",
   "02-five-degrees": "Five Degrees (sandbox)",
+  "04-five-degrees-challenge": "Five Degrees: Challenge Mode",
+  "05-five-degrees-insanity": "Five Degrees: Insanity Mode",
 };
 
 const experiments = import.meta.glob("./experiments/*/Experiment.jsx");
@@ -27,7 +29,7 @@ export default function Lab() {
 
       <div className="lab-list">
         {slugs.map((slug) => (
-          <Link key={slug} to={`/lab/${slug}`} className="lab-card">
+          <Link key={slug} to={"/lab/" + slug} className="lab-card">
             <span className="lab-num">{slug.split("-")[0]}</span>
             <span className="lab-name">{TITLES[slug] || slug}</span>
             <span className="lab-open">→</span>
