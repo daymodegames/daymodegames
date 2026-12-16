@@ -45,7 +45,7 @@ export default function Home() {
 
       <div className="support-line">
         Daymode is free, and tips keep it that way.
-        <Link to="/support">Support the studio →</Link>
+        <Link to="/demo/playtest.html">Support the studio →</Link>
       </div>
     </main>
   );
