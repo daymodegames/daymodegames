@@ -528,3 +528,81 @@
 .streak-pop strong {
   color: var(--accent);
 }
+
+/* ── DESKTOP UPSCALE (900px+): bigger tiles, no dead space ── */
+@media (min-width: 900px) {
+  .app {
+    max-width: 640px;
+  }
+
+  /* Title screen floats in the true middle of the page */
+  .title-screen {
+    padding-top: 0;
+    min-height: calc(100vh - 160px);
+    justify-content: center;
+  }
+
+  .movie-card {
+    width: 160px;
+  }
+
+  .movie-card img {
+    width: 150px;
+    height: 225px;
+  }
+
+  .game-title {
+    font-size: 3.6rem;
+  }
+
+  /* Roomier list rows */
+  .item-btn {
+    padding: 0.8rem 1.1rem;
+    border-radius: 12px;
+  }
+
+  .actor-photo,
+  .actor-placeholder {
+    width: 56px;
+    height: 56px;
+  }
+
+  .movie-thumb,
+  .movie-thumb-placeholder {
+    width: 48px;
+    height: 72px;
+  }
+
+  .item-name {
+    font-size: 1rem;
+  }
+
+  .item-sub {
+    font-size: 0.85rem;
+  }
+
+  /* The Poster Bridge grows with the column */
+  .bridge-thumb {
+    width: 48px;
+    height: 72px;
+  }
+
+  .stone.used {
+    width: 26px;
+    height: 39px;
+  }
+
+  .stone.pebble {
+    width: 12px;
+    height: 18px;
+  }
+
+  .bridge-count {
+    font-size: 0.9rem;
+  }
+
+  .start-btn {
+    font-size: 1.05rem;
+    padding: 0.95rem 2.8rem;
+  }
+}

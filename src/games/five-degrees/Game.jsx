@@ -256,7 +256,7 @@ export default function Game() {
 
         {stats.played > 0 && (
           <p className="streak-line">
-            {stats.currentStreak > 0 ? `🔥 ${stats.currentStreak}-day streak` : "No active streak"} · Best: ${stats.bestStreak} · ${stats.wins}/${stats.played} won
+            {stats.currentStreak > 0 ? `🔥 ${stats.currentStreak}-day streak` : "No active streak"} · Best: {stats.bestStreak} · {stats.wins}/{stats.played} won
           </p>
         )}
 
