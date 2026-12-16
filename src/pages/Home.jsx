@@ -38,8 +38,8 @@ export default function Home() {
       </section>
 
       <section className="band dark">
-        <h2>There's also <span className="sun-word">a big one.</span></h2>
-        <p>An RPG. A proper one. No name yet. That's your first hint it's early days.</p>
+        <h2>The demo is here <span className="sun-word">and I need your help </span></h2>
+        <p>One of the most important parts of an RPG is the battle mechanic. Take some tme to evaluate t</p>
         <Link className="band-cta" to="/rpg">Follow the devlog →</Link>
       </section>
 

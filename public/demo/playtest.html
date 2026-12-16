@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Babel — Fight Demo | Daymode Games</title>
+<style>
+  :root {
+    --ink-plum: #26121f;
+    --ink-plum-deep: #1a0c15;
+    --ember: #ff661a;
+    --pale-pink: #ffc2cc;
+    --gold: #f2bf33;
+    --text: #f2e6ea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ink-plum-deep);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 80px; }
+  header { text-align: center; padding: 24px 0 8px; }
+  .brand {
+    color: var(--ember);
+    letter-spacing: 4px;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  h1 { font-size: 34px; margin: 6px 0 4px; letter-spacing: 1px; }
+  .subtitle { color: var(--pale-pink); font-size: 15px; margin-bottom: 8px; }
+  .intro {
+    background: var(--ink-plum);
+    border-radius: 8px;
+    border-left: 4px solid var(--ember);
+    padding: 18px 22px;
+    margin: 20px 0 0;
+    font-size: 15px;
+  }
+  .intro b { color: var(--ember); }
+  section { margin-top: 36px; }
+  h2 {
+    color: var(--ember);
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #3a2130;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .moves { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .moves td { padding: 7px 10px; border-bottom: 1px solid #3a2130; vertical-align: top; }
+  .moves td:first-child { white-space: nowrap; width: 190px; }
+  .key {
+    display: inline-block; background: #3a2130; border-radius: 4px;
+    padding: 1px 8px; font-family: Consolas, monospace; font-size: 13px;
+    color: var(--pale-pink); border: 1px solid #56344a;
+  }
+  ul { list-style: none; }
+  ul li { padding: 4px 0 4px 22px; position: relative; font-size: 15px; }
+  ul li::before {
+    content: ""; position: absolute; left: 6px; top: 13px;
+    width: 7px; height: 7px; background: var(--ember); border-radius: 50%;
+  }
+  .gold { color: var(--gold); font-weight: 600; }
+  .pink { color: var(--pale-pink); font-weight: 600; }
+  .game-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 2px solid var(--ember);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+  }
+  .game-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .hint { text-align: center; color: var(--pale-pink); font-size: 14px; margin-top: 10px; }
+  .form-frame { width: 100%; border: 0; height: 1502px; }
+  footer {
+    text-align: center; color: #6d5a63; font-size: 12px;
+    margin-top: 48px; letter-spacing: 2px; text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">Daymode Games</div>
+    <h1>BABEL &mdash; FIGHT DEMO</h1>
+    <div class="subtitle">An early playtest of a turn-based combat system</div>
+  </header>
+
+  <div class="intro">
+    Thank you for playtesting this! This is an early <b>TECHNICAL</b> demo of a combat system.
+    Everything is deliberately ugly (pink squares) because we are testing the <b>MECHANICS</b>,
+    not the art. Please play 3&ndash;5 full fights before answering.
+  </div>
+
+  <section id="controls">
+    <h2>Controls</h2>
+    <table class="moves">
+      <tr><td><span class="key">1</span> Open Glove</td><td>basic attack</td></tr>
+      <tr><td><span class="key">2</span> Ember Memory</td><td>attack + sets the enemy on fire (burn over time)</td></tr>
+      <tr><td><span class="key">3</span> Oath of the Sash</td><td>heal yourself (costs your turn)</td></tr>
+      <tr><td><span class="key">4</span> Imprint of the Forge</td><td>heavy attack</td></tr>
+      <tr><td><span class="key">5</span> Absorb</td><td>take echoes from the pool (opens a gauge, press SPACE to stop the cursor; closer to the white center = better)</td></tr>
+      <tr><td><span class="key">SPACE</span></td><td>during the enemy's strike, a bar with a white zone appears with a cursor sweeping across it. Press SPACE while the cursor is INSIDE the white zone to parry. Parrying takes echoes from the pool for you.</td></tr>
+      <tr><td><span class="key">ESC</span></td><td>quit</td></tr>
+    </table>
+  </section>
+
+  <section id="what">
+    <h2>What you are seeing</h2>
+    <ul>
+      <li><b>YOU</b> are the pink square (bottom left). The <b>HOLLOWED</b> (your enemy) is the other pink square (bottom right).</li>
+      <li>The <b>POOL</b> (top center) is a shared pot of "echoes" (knowledge). It is <b>FINITE</b>. Both you and the monster can take from it.</li>
+      <li>When someone takes echoes, small squares visibly flow from the pool to the taker: <span class="pink">pink when you take them</span>, <span class="gold">GOLD when the monster steals them</span>.</li>
+      <li>Every time you land a parry, your "buff" grows (up to 3), which makes your parry window (the white zone) <b>WIDER</b>. You can see the zone grow.</li>
+      <li>Absorbing leaves you <b>EXPOSED</b>: the next enemy hit cannot be parried, and some of your held echoes spill back into the pool.</li>
+      <li>The monster also drinks from the pool on some of its turns.</li>
+      <li>If the pool runs completely dry, the monster <b>RAGES</b>: it hits harder, its parry zone shrinks, and everything speeds up. The fight does NOT end there.</li>
+      <li>The fight only ends when someone's HP reaches 0.</li>
+    </ul>
+  </section>
+
+  <section id="play">
+    <h2>Play</h2>
+    <div class="game-frame">
+      <iframe src="./index.html" title="Babel fight demo" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
+    </div>
+    <div class="hint">Click the game once so it captures your keyboard.</div>
+  </section>
+
+  <section id="feedback">
+    <h2>Feedback</h2>
+    <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSf3EmDrgQYnIPSDPda7sDbNtGq2njeQFkgrINAw3WS6d_N6dA/viewform?embedded=true" title="Playtest feedback form">Loading…</iframe>
+  </section>
+
+  <footer>Daymode Games &mdash; playtest build &mdash; Dec 2026</footer>
+
+</div>
+</body>
+</html>
