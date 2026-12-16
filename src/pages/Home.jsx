@@ -40,7 +40,7 @@ export default function Home() {
       <section className="band dark">
         <h2>The demo is here <span className="sun-word">and I need your help </span></h2>
         <p>One of the most important parts of an RPG is the battle mechanic. Take some tme to evaluate it and give us your feedback</p>
-        <Link className="band-cta" to="daymodegames.com/demo/playtest.html">Follow the devlog →</Link>
+        <a className="band-cta" href="https://www.daymodegames.com/demo/playtest.html">Play the demo →</a>
       </section>
 
       <div className="support-line">
